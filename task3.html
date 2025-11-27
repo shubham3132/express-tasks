@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 3</title>
+  </head>
+  <body>
+    <h2>Registration form</h2>
+    <form id="form">
+      <label>Username</label>
+      <input id="username" type="text" placeholder="username" required />
+      <br />
+      <label>Email</label>
+      <input id="email" type="email" placeholder="Email" required />
+      <br />
+      <label>password</label>
+      <input
+        id="Password"
+        type="password"
+        placeholder="password"
+        required
+      />
+      <br />
+      <label>confirm password</label>
+      <input
+        id="confirmPassword"
+        type="password"
+        placeholder="confirm password"
+        required
+      />
+      <br />
+      <button type="submit">Submit</button>
+    </form>
+    <p id="error" style="color: red"></p>
+
+    <script>
+      const f = document.getElementById("form");
+      const p = document.getElementById("password");
+      const cp = document.getElementById("confirmPassword");
+      const e = document.getElementById("error");
+
+      form.addEventListener("submit", function (a) {
+        a.preventDefault();
+        if (p.value !== cp.value) {
+          e.textContent = "Password not matching...";
+        } else {
+          e.textContent = "";
+          alert("Form Submitted successfully");
+          f.reset();
+        }
+      });
+    </script>
+  </body>
+</html>
